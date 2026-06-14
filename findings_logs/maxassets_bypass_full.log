@@ -1,0 +1,123 @@
+No files changed, compilation skipped
+
+Ran 1 test for test/TakeTest.sol:TakeTest
+[PASS] testBugBuyMaxAssetsBypass() (gas: 655628)
+Traces:
+  [824801] TakeTest::testBugBuyMaxAssetsBypass()
+    ├─ [2530] ERC20Permit::balanceOf(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::record()
+    │   └─ ← [Return]
+    ├─ [530] ERC20Permit::balanceOf(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::accesses(ERC20Permit: [0xc7183455a4C133Ae270771860664b6B7ec320bB1]) [staticcall]
+    │   └─ ← [Return] [0x0d616efb3ffe1c357e73af067581edc4da2fded5e0f0ebb908ed0c5fe25705cf], []
+    ├─ [0] VM::load(ERC20Permit: [0xc7183455a4C133Ae270771860664b6B7ec320bB1], 0x0d616efb3ffe1c357e73af067581edc4da2fded5e0f0ebb908ed0c5fe25705cf) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ emit WARNING_UninitedSlot(who: ERC20Permit: [0xc7183455a4C133Ae270771860664b6B7ec320bB1], slot: 6052217162649935990211222104276422368805415966796989342803821674550858810831 [6.052e75])
+    ├─ [0] VM::load(ERC20Permit: [0xc7183455a4C133Ae270771860664b6B7ec320bB1], 0x0d616efb3ffe1c357e73af067581edc4da2fded5e0f0ebb908ed0c5fe25705cf) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ [530] ERC20Permit::balanceOf(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::store(ERC20Permit: [0xc7183455a4C133Ae270771860664b6B7ec320bB1], 0x0d616efb3ffe1c357e73af067581edc4da2fded5e0f0ebb908ed0c5fe25705cf, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff)
+    │   └─ ← [Return]
+    ├─ [530] ERC20Permit::balanceOf(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1]) [staticcall]
+    │   └─ ← [Return] 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77]
+    ├─ [0] VM::store(ERC20Permit: [0xc7183455a4C133Ae270771860664b6B7ec320bB1], 0x0d616efb3ffe1c357e73af067581edc4da2fded5e0f0ebb908ed0c5fe25705cf, 0x0000000000000000000000000000000000000000000000000000000000000000)
+    │   └─ ← [Return]
+    ├─ emit SlotFound(who: ERC20Permit: [0xc7183455a4C133Ae270771860664b6B7ec320bB1], fsig: 0x70a08231, keysHash: 0xa5b54c20bff4b8576ebf8ab049c25d4aba11875988e355910c795443174cbf54, slot: 6052217162649935990211222104276422368805415966796989342803821674550858810831 [6.052e75])
+    ├─ [0] VM::load(ERC20Permit: [0xc7183455a4C133Ae270771860664b6B7ec320bB1], 0x0d616efb3ffe1c357e73af067581edc4da2fded5e0f0ebb908ed0c5fe25705cf) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ [0] VM::store(ERC20Permit: [0xc7183455a4C133Ae270771860664b6B7ec320bB1], 0x0d616efb3ffe1c357e73af067581edc4da2fded5e0f0ebb908ed0c5fe25705cf, 0x0000000000000000000000000000000000000000000000000000000000000000)
+    │   └─ ← [Return]
+    ├─ [530] ERC20Permit::balanceOf(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2263] Oracle::price() [staticcall]
+    │   └─ ← [Return] 1000000000000000000000000000000000000 [1e36]
+    ├─ [2530] ERC20Permit::balanceOf(borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::record()
+    │   └─ ← [Return]
+    ├─ [530] ERC20Permit::balanceOf(borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::accesses(ERC20Permit: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211]) [staticcall]
+    │   └─ ← [Return] [0x15a468c6d900628ce3ba4517e2b560d7819ee949d1a87fc9ee12d70bbe498594], []
+    ├─ [0] VM::load(ERC20Permit: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211], 0x15a468c6d900628ce3ba4517e2b560d7819ee949d1a87fc9ee12d70bbe498594) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ emit WARNING_UninitedSlot(who: ERC20Permit: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211], slot: 9789055881414681156735395477386165223285663674022031532147534007212698076564 [9.789e75])
+    ├─ [0] VM::load(ERC20Permit: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211], 0x15a468c6d900628ce3ba4517e2b560d7819ee949d1a87fc9ee12d70bbe498594) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ [530] ERC20Permit::balanceOf(borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::store(ERC20Permit: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211], 0x15a468c6d900628ce3ba4517e2b560d7819ee949d1a87fc9ee12d70bbe498594, 0xffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff)
+    │   └─ ← [Return]
+    ├─ [530] ERC20Permit::balanceOf(borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2]) [staticcall]
+    │   └─ ← [Return] 115792089237316195423570985008687907853269984665640564039457584007913129639935 [1.157e77]
+    ├─ [0] VM::store(ERC20Permit: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211], 0x15a468c6d900628ce3ba4517e2b560d7819ee949d1a87fc9ee12d70bbe498594, 0x0000000000000000000000000000000000000000000000000000000000000000)
+    │   └─ ← [Return]
+    ├─ emit SlotFound(who: ERC20Permit: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211], fsig: 0x70a08231, keysHash: 0x6e74baf98b31b7b30020f336160de74407bace769cf6b06ccab8e5b277ed88ee, slot: 9789055881414681156735395477386165223285663674022031532147534007212698076564 [9.789e75])
+    ├─ [0] VM::load(ERC20Permit: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211], 0x15a468c6d900628ce3ba4517e2b560d7819ee949d1a87fc9ee12d70bbe498594) [staticcall]
+    │   └─ ← [Return] 0x0000000000000000000000000000000000000000000000000000000000000000
+    ├─ [0] VM::store(ERC20Permit: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211], 0x15a468c6d900628ce3ba4517e2b560d7819ee949d1a87fc9ee12d70bbe498594, 0x0000000000000000000000000000000000000000000000000000000000000082)
+    │   └─ ← [Return]
+    ├─ [530] ERC20Permit::balanceOf(borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2]) [staticcall]
+    │   └─ ← [Return] 130
+    ├─ [0] VM::startPrank(borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2])
+    │   └─ ← [Return]
+    ├─ [2592] ERC20Permit::approve(Midnight: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 0)
+    │   └─ ← [Return] true
+    ├─ [20392] ERC20Permit::approve(Midnight: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 130)
+    │   └─ ← [Return] true
+    ├─ [80037] Midnight::supplyCollateral(Market({ loanToken: 0xc7183455a4C133Ae270771860664b6B7ec320bB1, collateralParams: [CollateralParams({ token: 0x1d1499e622D69689cdf9004d05Ec547d650Ff211, lltv: 770000000000000000 [7.7e17], maxLif: 1061007957559681697 [1.061e18], oracle: 0x03A6a84cD762D9707A21605b548aaaB891562aAb }), CollateralParams({ token: 0xa0Cb889707d426A7A386870A03bc70d1b0697598, lltv: 770000000000000000 [7.7e17], maxLif: 1061007957559681697 [1.061e18], oracle: 0xA4AD4f68d0b91CFD19687c881e50f3A00242828c })], maturity: 101, rcfThreshold: 0, enterGate: 0x0000000000000000000000000000000000000000, liquidatorGate: 0x0000000000000000000000000000000000000000 }), 0, 130, borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2])
+    │   ├─ emit SupplyCollateral(caller: borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2], id_: 0xe46d661f844456fdfbec146a31b30c526a3e7790c0a1158c9d2f7add89a15fd3, collateral: ERC20Permit: [0x1d1499e622D69689cdf9004d05Ec547d650Ff211], assets: 130, onBehalf: borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2])
+    │   ├─ [23848] ERC20Permit::transferFrom(borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2], Midnight: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 130)
+    │   │   └─ ← [Return] true
+    │   └─ ← [Return]
+    ├─ [0] VM::stopPrank()
+    │   └─ ← [Return]
+    ├─ [0] VM::prank(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1])
+    │   └─ ← [Return]
+    ├─ [25850] Midnight::setConsumed(0x0000000000000000000000000000000000000000000000000000000000000000, 1, lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1])
+    │   ├─ emit SetConsumed(caller: lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1], group: 0x0000000000000000000000000000000000000000000000000000000000000000, amount: 1, onBehalf: lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1])
+    │   └─ ← [Return]
+    ├─ [3320] Midnight::creditOf(0xe46d661f844456fdfbec146a31b30c526a3e7790c0a1158c9d2f7add89a15fd3, lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [1524] Midnight::debtOf(0xe46d661f844456fdfbec146a31b30c526a3e7790c0a1158c9d2f7add89a15fd3, borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2739] Midnight::totalUnits(0xe46d661f844456fdfbec146a31b30c526a3e7790c0a1158c9d2f7add89a15fd3) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [530] ERC20Permit::balanceOf(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [2530] ERC20Permit::balanceOf(borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [0] VM::prank(borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2])
+    │   └─ ← [Return]
+    ├─ [121002] Midnight::take(Offer({ market: Market({ loanToken: 0xc7183455a4C133Ae270771860664b6B7ec320bB1, collateralParams: [CollateralParams({ token: 0x1d1499e622D69689cdf9004d05Ec547d650Ff211, lltv: 770000000000000000 [7.7e17], maxLif: 1061007957559681697 [1.061e18], oracle: 0x03A6a84cD762D9707A21605b548aaaB891562aAb }), CollateralParams({ token: 0xa0Cb889707d426A7A386870A03bc70d1b0697598, lltv: 770000000000000000 [7.7e17], maxLif: 1061007957559681697 [1.061e18], oracle: 0xA4AD4f68d0b91CFD19687c881e50f3A00242828c })], maturity: 101, rcfThreshold: 0, enterGate: 0x0000000000000000000000000000000000000000, liquidatorGate: 0x0000000000000000000000000000000000000000 }), buy: true, maker: 0xb012341CA6E91C00A290F658fbaA5211F2559fB1, start: 0, expiry: 201, tick: 5804, group: 0x0000000000000000000000000000000000000000000000000000000000000000, callback: 0x0000000000000000000000000000000000000000, callbackData: 0x, receiverIfMakerIsSeller: 0x0000000000000000000000000000000000000000, ratifier: 0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9, reduceOnly: false, maxUnits: 0, maxAssets: 1 }), 0x, 1, borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2], borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2], 0x0000000000000000000000000000000000000000, 0x)
+    │   ├─ [3139] DummyRatifier::isRatified(Offer({ market: Market({ loanToken: 0xc7183455a4C133Ae270771860664b6B7ec320bB1, collateralParams: [CollateralParams({ token: 0x1d1499e622D69689cdf9004d05Ec547d650Ff211, lltv: 770000000000000000 [7.7e17], maxLif: 1061007957559681697 [1.061e18], oracle: 0x03A6a84cD762D9707A21605b548aaaB891562aAb }), CollateralParams({ token: 0xa0Cb889707d426A7A386870A03bc70d1b0697598, lltv: 770000000000000000 [7.7e17], maxLif: 1061007957559681697 [1.061e18], oracle: 0xA4AD4f68d0b91CFD19687c881e50f3A00242828c })], maturity: 101, rcfThreshold: 0, enterGate: 0x0000000000000000000000000000000000000000, liquidatorGate: 0x0000000000000000000000000000000000000000 }), buy: true, maker: 0xb012341CA6E91C00A290F658fbaA5211F2559fB1, start: 0, expiry: 201, tick: 5804, group: 0x0000000000000000000000000000000000000000000000000000000000000000, callback: 0x0000000000000000000000000000000000000000, callbackData: 0x, receiverIfMakerIsSeller: 0x0000000000000000000000000000000000000000, ratifier: 0x5991A2dF15A8F6A256D3Ec51E99254Cd3fb576A9, reduceOnly: false, maxUnits: 0, maxAssets: 1 }), 0x) [staticcall]
+    │   │   └─ ← [Return] 0x7f87788ea698181ea4d28d1576d0ba4fc92c0dbe5bf75b43692af2ce91dbaea2
+    │   ├─ emit UpdatePosition(id_: 0xe46d661f844456fdfbec146a31b30c526a3e7790c0a1158c9d2f7add89a15fd3, user: lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1], creditDecrease: 0, pendingFeeDecrease: 0, accruedFee: 0)
+    │   ├─ emit Take(caller: borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2], id_: 0xe46d661f844456fdfbec146a31b30c526a3e7790c0a1158c9d2f7add89a15fd3, units: 1, taker: borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2], maker: lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1], offerIsBuy: true, group: 0x0000000000000000000000000000000000000000000000000000000000000000, buyerAssets: 0, sellerAssets: 0, consumed: 1, buyerPendingFeeIncrease: 0, sellerPendingFeeDecrease: 0, buyerCreditIncrease: 1, sellerCreditDecrease: 0, receiver: borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2], payer: lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1])
+    │   ├─ [5948] ERC20Permit::transferFrom(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1], Midnight: [0x5615dEB798BB3E4dFa0139dFa1b3D433Cc23b72f], 0)
+    │   │   └─ ← [Return] true
+    │   ├─ [1948] ERC20Permit::transferFrom(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1], borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2], 0)
+    │   │   └─ ← [Return] true
+    │   ├─ [263] Oracle::price() [staticcall]
+    │   │   └─ ← [Return] 1000000000000000000000000000000000000 [1e36]
+    │   └─ ← [Return] 0, 0
+    ├─ [1568] Midnight::consumed(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1], 0x0000000000000000000000000000000000000000000000000000000000000000) [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [530] ERC20Permit::balanceOf(lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [530] ERC20Permit::balanceOf(borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2]) [staticcall]
+    │   └─ ← [Return] 0
+    ├─ [1320] Midnight::creditOf(0xe46d661f844456fdfbec146a31b30c526a3e7790c0a1158c9d2f7add89a15fd3, lender: [0xb012341CA6E91C00A290F658fbaA5211F2559fB1]) [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [1524] Midnight::debtOf(0xe46d661f844456fdfbec146a31b30c526a3e7790c0a1158c9d2f7add89a15fd3, borrower: [0x7d8A6b343f153D9d026466636ED35cA13C367fD2]) [staticcall]
+    │   └─ ← [Return] 1
+    ├─ [739] Midnight::totalUnits(0xe46d661f844456fdfbec146a31b30c526a3e7790c0a1158c9d2f7add89a15fd3) [staticcall]
+    │   └─ ← [Return] 1
+    └─ ← [Return]
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 4.56ms (1.17ms CPU time)
+
+Ran 1 test suite in 10.15ms (4.56ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

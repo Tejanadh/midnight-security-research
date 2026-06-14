@@ -1,0 +1,23 @@
+Compiling 1 files with Solc 0.8.34
+Solc 0.8.34 finished in 10.48s
+Compiler run successful!
+
+Ran 1 test for test/CriticalCreditOverissuancePOC.sol:CriticalCreditOverissuancePOC
+[PASS] testCritical_phantomCreditDrainsWithdrawable() (gas: 9619373)
+Logs:
+  == CRITICAL OVER-ISSUANCE PROOF ==
+  bypass takes succeeded: 200
+  consumed (cap tracking): 0
+  attackerMaker credit (phantom): 200
+  totalUnits: 200
+  loanToken in protocol: 0
+  OVER-ISSUANCE = credit - loanToken: 200
+  withdrawable after victim repay: 200
+  attackerMaker credit to redeem: 200
+  extracted by attackerMaker: 200
+  remaining pool: 0
+  SUCCESS: Phantom credit redeemed for real loanToken, pool drained.
+
+Suite result: ok. 1 passed; 0 failed; 0 skipped; finished in 50.24ms (38.28ms CPU time)
+
+Ran 1 test suite in 76.74ms (50.24ms CPU time): 1 tests passed, 0 failed, 0 skipped (1 total tests)

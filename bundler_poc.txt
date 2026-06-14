@@ -1,0 +1,23 @@
+Compiler run failed:
+Error (6275): Source "test/erc20s/BaseTest.sol" not found: File not found. Searched the following locations: "/home/tejanadh/midnight".
+ParserError: Source "test/erc20s/BaseTest.sol" not found: File not found. Searched the following locations: "/home/tejanadh/midnight".
+ --> test/erc20s/CriticalCreditOverissuancePOC.sol:4:1:
+  |
+4 | import "./BaseTest.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "test/src/interfaces/IMidnight.sol" not found: File not found. Searched the following locations: "/home/tejanadh/midnight".
+ParserError: Source "test/src/interfaces/IMidnight.sol" not found: File not found. Searched the following locations: "/home/tejanadh/midnight".
+ --> test/erc20s/CriticalCreditOverissuancePOC.sol:5:1:
+  |
+5 | import {IMidnight, Market, Offer, CollateralParams} from "../src/interfaces/IMidnight.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error (6275): Source "test/src/libraries/TickLib.sol" not found: File not found. Searched the following locations: "/home/tejanadh/midnight".
+ParserError: Source "test/src/libraries/TickLib.sol" not found: File not found. Searched the following locations: "/home/tejanadh/midnight".
+ --> test/erc20s/CriticalCreditOverissuancePOC.sol:6:1:
+  |
+6 | import {TickLib, MAX_TICK} from "../src/libraries/TickLib.sol";
+  | ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+Error: Compilation failed
